@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "project": "360-JEPA-minimal-repro",
+  "paper": "360°-JEPA: Latent Prediction Is All You Need (arXiv:2612.22573v2)",
+  "official_code_released": false,
+  "implementation_note": "Paper-exact minimal PyTorch reference implementation of Equations (1)-(6) & Section 5.1 full ViT-L scale",
+  "evidence_label": "ACTUAL-CUDA",
+  "captured_at_utc": "2026-12-17T11:15:29.378494+00:00",
+  "source_sha256": "69f2c336ad92e97fc29e27c97ee5c9b890c2a0e4f449103ba354369ad3798ec6",
+  "environment": {
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "device_name": "Tesla T4",
+    "gpu_capability": "7.5",
+    "amp_dtype": "float16",
+    "enc_depth_executed": 24,
+    "pred_depth_executed": 12
+  },
+  "parameters": {
+    "student_encoder_params": 304278528,
+    "predictor_params": 22279168,
+    "momentum_teacher_params_frozen": 304278528,
+    "training_trainable_params": 326557696,
+    "inference_deployed_params": 304278528,
+    "inference_added_overhead_params": 0
+  },
+  "measured_performance": {
+    "batch_size": 2,
+    "forward_backward_ema_ms": 990.39,
+    "bare_student_inference_ms": 50.69,
+    "total_script_wall_ms": 5674.21,
+    "peak_vram_allocated_mib": 4327.82,
+    "peak_vram_reserved_mib": 4666.0,
+    "fits_under_10_gib_vram": true
+  },
+  "spherical_geometry_verification": {
+    "rotations_tested_deg": [
+      {
+        "sample": 0,
+        "tilt_x_deg": 60.0,
+        "yaw_z_deg": 35.0
+      },
+      {
+        "sample": 1,
+        "tilt_x_deg": 85.0,
+        "yaw_z_deg": -110.0
+      }
+    ],
+    "so3_orthogonality_max_err": 2.9802322387695312e-08,
+    "naive_planar_grid_ray_cosine_under_tilt": 0.2539,
+    "ray_transported_seam_wrapped_cosine": 1.0,
+    "solid_angle_weights_by_latitude_row_0_to_15": [
+      0.098,
+      0.2903,
+      0.4714,
+      0.6344,
+      0.773,
+      0.8819,
+      0.9569,
+      0.9952,
+      0.9952,
+      0.9569,
+      0.8819,
+      0.773,
+      0.6344,
+      0.4714,
+      0.2903,
+      0.098
+    ],
+    "equator_vs_pole_weight_ratio": 10.15
+  },
+  "single_gpu_data_flow": {
+    "erp_student_rot": {
+      "shape": [
+        2,
+        3,
+        256,
+        512
+      ],
+      "dtype": "float32",
+      "device": "cuda:0"
+    },
+    "erp_teacher_upright": {
+      "shape": [
+        2,
+        3,
+        384,
+        768
+      ],
+      "dtype": "float32",
+      "device": "cuda:0"
+    },
+    "visible_idx_C": {
+      "shape": [
+        2,
+        256
+      ],
+      "dtype": "int64",
+      "device": "cuda:0"
+    },
+    "masked_idx_M": {
+      "shape": [
+        2,
+        256
+      ],
+      "dtype": "int64",
+      "device": "cuda:0"
+    },
+    "teacher_spatial_grid_Z_T": {
+      "shape": [
+        2,
+        1024,
+        24,
+        48
+      ],
+      "dtype": "float32",
+      "device": "cuda:0"
+    },
+    "ray_aligned_targets_t": {
+      "shape": [
+        2,
+        512,
+        1024
+      ],
+      "dtype": "float32",
+      "device": "cuda:0"
+    },
+    "predictor_dense_output_p": {
+      "shape": [
+        2,
+        512,
+        1024
+      ],
+      "dtype": "float16",
+      "device": "cuda:0"
+    },
+    "inference_bare_student_output": {
+      "shape": [
+        2,
+        512,
+        1024
+      ],
+      "dtype": "float32",
+      "device": "cuda:0"
+    },
+    "loss_values": {
+      "total_loss": 1.367,
+      "D_masked": 0.91401,
+      "D_visible": 0.90598,
+      "lambda_visible": 0.5
+    }
+  },
+  "module_layer_shapes": [
+    {
+      "module": "student.patch_embed",
+      "input": {
+        "shape": [
+          2,
+          3,
+          256,
+          512
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          1024,
+          16,
+          32
+        ],
+        "dtype": "float16",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "student.blocks",
+      "input": {
+        "shape": [
+          2,
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "student.norm",
+      "input": {
+        "shape": [
+          2,
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "predictor.in_proj",
+      "input": {
+        "shape": [
+          2,
+          256,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          256,
+          384
+        ],
+        "dtype": "float16",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "predictor.blocks",
+      "input": {
+        "shape": [
+          2,
+          512,
+          384
+        ],
+        "dtype": "float16",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          512,
+          384
+        ],
+        "dtype": "float16",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "predictor.out_proj",
+      "input": {
+        "shape": [
+          2,
+          512,
+          384
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          512,
+          1024
+        ],
+        "dtype": "float16",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "teacher.patch_embed",
+      "input": {
+        "shape": [
+          2,
+          3,
+          384,
+          768
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          1024,
+          24,
+          48
+        ],
+        "dtype": "float16",
+        "device": "cuda:0"
+      }
+    },
+    {
+      "module": "teacher.blocks",
+      "input": {
+        "shape": [
+          2,
+          1152,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      },
+      "output": {
+        "shape": [
+          2,
+          1152,
+          1024
+        ],
+        "dtype": "float32",
+        "device": "cuda:0"
+      }
+    }
+  ]
+}
