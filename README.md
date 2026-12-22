@@ -1,4 +1,4 @@
-# 360°-JEPA Minimal PyTorch Reproduction & 6-Page Group Meeting Slides
+# 360°-JEPA Minimal PyTorch Reproduction & 14-Slide 1:1 Editable Group-Meeting PPTX
 
 <p align="center">
   <img src="assets/social_preview.png" alt="360°-JEPA Minimal PyTorch Reproduction" width="860" />
@@ -6,15 +6,15 @@
 
 > 📺 **配套 B 站 2 分半零公式直觉视频（`@nn思嗒嘀`）**：[AI看360°全景为何一抬头就瞎？2分半零公式看懂360°-JEPA球心破局！(BV17VSFzMEgZ)](https://www.bilibili.com/video/BV17VSFzMEgZ/)  
 > 📄 **原论文**：*360°-JEPA: Latent Prediction Is All You Need* (`arXiv:2612.22573v2`)  
-> 💡 **开源说明**：截至本仓库发布时，原论文官方训练代码暂未释出。本仓库将正片里省略的全部底层数学公式（Section 4.1–4.4 Equations 1–6）与超参数（Section 5.1）整理为 **6 页可编辑组会汇报 PPTX + ~90 行核心逻辑的 PyTorch 公式级极简参考复现 + 单卡 GPU (`ACTUAL-CUDA`) 实跑全流程数据**。
+> 💡 **开源说明**：截至本仓库发布时，原论文官方训练代码暂未释出。本仓库将视频全部三维直觉画面与正片省略的底层数学公式（Section 4.1–4.4 Equations 1–6）、超参数（Section 5.1）完整整理为 **14 页 1:1 原生可编辑组会汇报 PPTX + ~90 行核心逻辑的 PyTorch 公式级极简参考复现 + 单卡 GPU 实跑全流程数据**。
 
 ---
 
-## 🎁 本仓库包含的 3 份核心资料
+## 🎁 本仓库包含的核心资料
 
 | 序号 | 文件路径 | 用途说明 |
 |---|---|---|
-| **1️⃣ 组会汇报 PPTX** | [`slides/360_JEPA_6Page_GroupMeeting.pptx`](slides/360_JEPA_6Page_GroupMeeting.pptx) | **6 页汇报级可编辑 PPTX**（三维球面几何直觉 · 核心公式数值推演 · 消融实验战绩，可直接拿去组会汇报） |
+| **1️⃣ 14页 1:1 原生可编辑组会 PPTX（主力推荐）** | [`slides/360_JEPA_1to1_Editable_GroupMeeting.pptx`](slides/360_JEPA_1to1_Editable_GroupMeeting.pptx) | **14 页 1:1 视频同款原生可编辑组会 PPTX**（所有卡片、进度条、16 档纬度权重柱状图、单卡环形仪表盘、公式代码速查表均为原生 PowerPoint 矢量形状与可编辑文本框，含完整逐页演讲者备注，直接拿去组会讲；另保留 6 页速览版 [`slides/360_JEPA_6Page_GroupMeeting.pptx`](slides/360_JEPA_6Page_GroupMeeting.pptx)） |
 | **2️⃣ 极简复现源码** | [`minimal_360_jepa.py`](minimal_360_jepa.py) | **~90 行核心 PyTorch 公式级复现**（不改一行标准 `ViT` 结构，完整实现球心射线对齐、经度循环双线性采样、立体角加权损失与零开销推理） |
 | **3️⃣ 交互式 Notebook & 单卡实跑数据** | [`360_jepa_interactive_demo.ipynb`](360_jepa_interactive_demo.ipynb)<br>[`run_single_gpu_benchmark.py`](run_single_gpu_benchmark.py)<br>[`single_gpu_run_data.json`](single_gpu_run_data.json) | 一键运行验证双路非对称输入、方向重合度 `0.254 → 1.000`、16 档纬度权重 `10.15 : 1` 与单卡 `4.23 GB` 峰值显存实跑数据 |
 
